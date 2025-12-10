@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}À propos - AssurMaghrebia{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-section {
+        background: white;
+        border-radius: 20px;
+        padding: 50px;
+        margin: 30px auto;
+        max-width: 900px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        line-height: 1.7;
+    }
+    .about-section h1 {
+        color: #1e40af;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    .about-section p {
+        margin-bottom: 15px;
+        font-size: 1.05rem;
+        color: #333;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-section">
+    <h1>À propos d’AssurMaghrebia</h1>
+    <p>
+        <strong>AssurMaghrebia</strong> est l’une des compagnies d’assurance les plus prestigieuses en Tunisie, 
+        offrant une large gamme de services d’assurance automobile, habitation, santé et entreprise depuis plus de 40 ans.
+    </p>
+    <p>
+        Fondée en 1983, AssurMaghrebia s’engage à fournir à ses clients des solutions d’assurance fiables, 
+        personnalisées et accessibles, avec un accompagnement humain et une expertise reconnue.
+    </p>
+    <p>
+        Grâce à notre plateforme numérique innovante, vous pouvez désormais déclarer vos sinistres, 
+        suivre leur traitement en temps réel, et accéder à vos documents depuis n’importe où — 
+        parce que votre tranquillité d’esprit est notre priorité.
+    </p>
+    <p>
+        <em>AssurMaghrebia — Protéger aujourd’hui, assurer demain.</em>
+    </p>
+</div>
+{% endblock %}

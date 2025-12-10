@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Modifier le client - AssurMaghrebia{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 24px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-container h2 {
+        margin-bottom: 24px;
+        color: #003d82;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 500;
+        color: #374151;
+        font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        font-family: inherit;
+        transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #00509e;
+        box-shadow: 0 0 0 3px rgba(0, 80, 158, 0.15);
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .btn-primary {
+        background: #00509e;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #003d82;
+    }
+
+    .btn-secondary {
+        background: #e5e7eb;
+        color: #374151;
+    }
+
+    .btn-secondary:hover {
+        background: #d1d5db;
+    }
+
+    @media (max-width: 640px) {
+        .form-container {
+            margin: 20px;
+            padding: 20px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>{{ titre_page }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_first_name">Prénom</label>
+            <input type="text" id="id_first_name" name="first_name" value="{{ client.user.first_name }}" required>
+        </div>
+        <div class="form-group">
+            <label for="id_last_name">Nom</label>
+            <input type="text" id="id_last_name" name="last_name" value="{{ client.user.last_name }}" required>
+        </div>
+        <div class="form-group">
+            <label for="id_email">Email</label>
+            <input type="email" id="id_email" name="email" value="{{ client.user.email }}" required>
+        </div>
+        <div class="form-group">
+            <label for="id_cin">CIN</label>
+            <input type="text" id="id_cin" name="cin" value="{{ client.cin }}" maxlength="8" required>
+        </div>
+        <div class="form-group">
+            <label for="id_telephone">Téléphone</label>
+            <input type="text" id="id_telephone" name="telephone" value="{{ client.telephone }}" required>
+        </div>
+        <div class="form-group">
+            <label for="id_adresse">Adresse</label>
+            <textarea id="id_adresse" name="adresse" rows="3" required>{{ client.adresse }}</textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{% url 'espace_client:liste_clients' %}" class="btn btn-secondary">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

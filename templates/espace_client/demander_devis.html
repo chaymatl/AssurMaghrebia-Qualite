@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ titre_page }} - AssurMaghrebia{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-container {
+        max-width: 800px;
+        margin: 40px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-header h1 {
+        color: #1a5490;
+        margin-bottom: 10px;
+    }
+
+    .form-header p {
+        color: #666;
+    }
+
+    .section-title {
+        color: #1a5490;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+        margin: 30px 0 20px;
+        font-size: 1.2rem;
+    }
+
+    .btn-submit {
+        background: #1a5490;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 6px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 20px;
+        transition: background 0.3s;
+    }
+
+    .btn-submit:hover {
+        background: #154373;
+    }
+
+    /* Masquer/Afficher les champs selon le type */
+    .field-group {
+        display: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h1>Demander un Devis</h1>
+        <p>Remplissez ce formulaire pour recevoir une proposition personnalisée sous 48h.</p>
+    </div>
+
+    <form method="post" id="devisForm">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col-md-12">
+                {{ form.type_assurance|as_crispy_field }}
+            </div>
+        </div>
+
+        <!-- Champs Auto -->
+        <div id="group-auto" class="field-group">
+            <h3 class="section-title">Détails du Véhicule</h3>
+            <div class="row">
+                <div class="col-md-6">{{ form.marque_vehicule|as_crispy_field }}</div>
+                <div class="col-md-6">{{ form.modele_vehicule|as_crispy_field }}</div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">{{ form.annee_vehicule|as_crispy_field }}</div>
+                <div class="col-md-6">{{ form.puissance_fiscale|as_crispy_field }}</div>
+            </div>
+        </div>
+
+        <!-- Champs Habitation -->
+        <div id="group-habitation" class="field-group">
+            <h3 class="section-title">Détails de l'Habitation</h3>
+            <div class="row">
+                <div class="col-md-6">{{ form.surface_habitation|as_crispy_field }}</div>
+                <div class="col-md-6">{{ form.valeur_mobilier|as_crispy_field }}</div>
+            </div>
+        </div>
+
+        <!-- Champs Santé -->
+        <div id="group-sante" class="field-group">
+            <h3 class="section-title">Détails Santé</h3>
+            <div class="row">
+                <div class="col-md-6">{{ form.nombre_beneficiaires|as_crispy_field }}</div>
+                <div class="col-md-6">{{ form.age_assure_principal|as_crispy_field }}</div>
+            </div>
+        </div>
+
+        <h3 class="section-title">Informations Complémentaires</h3>
+        {{ form.observations|as_crispy_field }}
+
+        <button type="submit" class="btn-submit">Envoyer la demande</button>
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const typeSelect = document.getElementById('id_type_assurance');
+        const groups = {
+            'auto': document.getElementById('group-auto'),
+            'habitation': document.getElementById('group-habitation'),
+            'sante': document.getElementById('group-sante')
+        };
+
+        function updateFields() {
+            // Masquer tous les groupes
+            for (let key in groups) {
+                if (groups[key]) groups[key].style.display = 'none';
+            }
+
+            // Afficher le groupe sélectionné
+            const selected = typeSelect.value;
+            if (groups[selected]) {
+                groups[selected].style.display = 'block';
+            }
+        }
+
+        typeSelect.addEventListener('change', updateFields);
+        updateFields(); // Initialiser au chargement
+    });
+</script>
+{% endblock %}

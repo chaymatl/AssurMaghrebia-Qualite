@@ -1,0 +1,20 @@
+<!-- templates/espace_client/modifier_police.html -->
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ titre_page }}{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 30px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+    <h2 style="text-align: center; margin-bottom: 20px;">{{ titre_page }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+            <a href="{% url 'espace_client:liste_polices' %}" class="btn" style="background: #6b7280; color: white;">Annuler</a>
+            <button type="submit" class="btn" style="background: #1e40af; color: white;">Enregistrer</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

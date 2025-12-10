@@ -1,0 +1,262 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ titre_page }} - AssurMaghrebia{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 20px 40px;
+        background: white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .page-title {
+        color: #1a5490;
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+
+    .btn-primary {
+        background: #1a5490;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background 0.3s;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-primary:hover {
+        background: #154373;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+    }
+
+    .devis-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .devis-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-top: 4px solid #1a5490;
+    }
+
+    .devis-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .devis-header {
+        padding: 20px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .devis-ref {
+        font-weight: 700;
+        color: #333;
+        font-size: 1.1rem;
+    }
+
+    .devis-date {
+        color: #888;
+        font-size: 0.85rem;
+    }
+
+    .devis-body {
+        padding: 20px;
+    }
+
+    .devis-type {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .type-auto {
+        background: #e3f2fd;
+        color: #1565c0;
+    }
+
+    .type-habitation {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .type-sante {
+        background: #fce4ec;
+        color: #c2185b;
+    }
+
+    .type-voyage {
+        background: #fff3e0;
+        color: #ef6c00;
+    }
+
+    .devis-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1a5490;
+        margin-bottom: 10px;
+    }
+
+    .devis-status {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .status-brouillon {
+        background: #eee;
+        color: #666;
+    }
+
+    .status-envoye {
+        background: #e3f2fd;
+        color: #1976d2;
+    }
+
+    .status-accepte {
+        background: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .status-refuse {
+        background: #f8d7da;
+        color: #842029;
+    }
+
+    .status-expire {
+        background: #fff3cd;
+        color: #664d03;
+    }
+
+    .devis-footer {
+        padding: 15px 20px;
+        background: #f9f9f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        border-radius: 4px;
+        text-decoration: none;
+    }
+
+    .btn-outline {
+        border: 1px solid #ddd;
+        color: #555;
+        background: white;
+    }
+
+    .btn-outline:hover {
+        background: #eee;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        color: #ddd;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">{{ titre_page }}</h1>
+    {% if user.is_superuser %}
+    <a href="{% url 'espace_client:creer_devis' %}" class="btn-primary">+ Créer un devis</a>
+    {% else %}
+    <a href="{% url 'espace_client:demander_devis' %}" class="btn-primary">+ Demander un devis</a>
+    {% endif %}
+</div>
+
+<div class="container">
+    {% if devis_list %}
+    <div class="devis-grid">
+        {% for devis in devis_list %}
+        <div class="devis-card">
+            <div class="devis-header">
+                <div>
+                    <div class="devis-ref">{{ devis.numero_devis }}</div>
+                    <div class="devis-date">Créé le {{ devis.date_creation|date:"d/m/Y" }}</div>
+                </div>
+                <span class="devis-status status-{{ devis.statut }}">{{ devis.get_statut_display }}</span>
+            </div>
+            <div class="devis-body">
+                <span class="devis-type type-{{ devis.type_assurance }}">{{ devis.get_type_assurance_display }}</span>
+
+                {% if devis.prime_annuelle > 0 %}
+                <div class="devis-price">{{ devis.prime_annuelle }} TND <small style="font-size: 0.9rem; color: #888;">/
+                        an</small></div>
+                {% else %}
+                <div class="devis-price" style="font-size: 1.2rem; color: #888;">En cours de calcul</div>
+                {% endif %}
+
+                <p style="color: #666; font-size: 0.9rem; margin-top: 10px;">
+                    Validité:
+                    {% if devis.jours_restants > 0 %}
+                    <span style="color: green;">{{ devis.jours_restants }} jours restants</span>
+                    {% else %}
+                    <span style="color: red;">Expiré</span>
+                    {% endif %}
+                </p>
+            </div>
+            <div class="devis-footer">
+                <a href="{% url 'espace_client:detail_devis' devis.pk %}" class="btn-sm btn-outline">Voir détails</a>
+                {% if devis.fichier_pdf %}
+                <a href="{% url 'espace_client:telecharger_devis_pdf' devis.pk %}" class="btn-sm btn-primary">PDF</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h2>Aucun devis trouvé</h2>
+        <p style="color: #666; margin-bottom: 20px;">Vous n'avez pas encore de devis.</p>
+        {% if not user.is_superuser %}
+        <a href="{% url 'espace_client:demander_devis' %}" class="btn-primary">Demander mon premier devis</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

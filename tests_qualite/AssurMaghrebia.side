@@ -1,0 +1,105 @@
+{
+  "id": "52853245-713b-410a-85d1-610134442167",
+  "version": "2.0",
+  "name": "AssurMaghrebia",
+  "url": "http://127.0.0.1:8000",
+  "tests": [{
+    "id": "df653288-7245-4202-a734-754859665287",
+    "name": "Demande Devis Auto",
+    "commands": [{
+      "id": "1",
+      "comment": "",
+      "command": "open",
+      "target": "/accounts/login/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "2",
+      "comment": "",
+      "command": "type",
+      "target": "name=username",
+      "targets": [],
+      "value": "testvideo"
+    }, {
+      "id": "3",
+      "comment": "",
+      "command": "type",
+      "target": "name=password",
+      "targets": [],
+      "value": "testvideo123"
+    }, {
+      "id": "4",
+      "comment": "",
+      "command": "click",
+      "target": "css=.btn-login",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "5",
+      "comment": "Attendre dashboard",
+      "command": "pause",
+      "target": "1000",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "6",
+      "comment": "",
+      "command": "open",
+      "target": "/espace-client/devis/demander/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "7",
+      "comment": "",
+      "command": "select",
+      "target": "id=id_type_assurance",
+      "targets": [],
+      "value": "label=Assurance Auto (RC + Tous Risques)"
+    }, {
+      "id": "8",
+      "comment": "",
+      "command": "type",
+      "target": "name=marque_vehicule",
+      "targets": [],
+      "value": "Peugeot"
+    }, {
+      "id": "9",
+      "comment": "",
+      "command": "type",
+      "target": "name=modele_vehicule",
+      "targets": [],
+      "value": "208"
+    }, {
+      "id": "10",
+      "comment": "",
+      "command": "type",
+      "target": "name=annee_vehicule",
+      "targets": [],
+      "value": "2023"
+    }, {
+      "id": "11",
+      "comment": "",
+      "command": "click",
+      "target": "css=.btn-submit",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "12",
+      "comment": "Vérification succès",
+      "command": "assertText",
+      "target": "css=.alert-success",
+      "targets": [],
+      "value": "Votre demande de devis a été envoyée. Vous recevrez une réponse sous 48h."
+    }]
+  }],
+  "suites": [{
+    "id": "45256252-4523-4521-4521-785412541254",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["df653288-7245-4202-a734-754859665287"]
+  }],
+  "urls": ["http://127.0.0.1:8000"],
+  "plugins": []
+}

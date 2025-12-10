@@ -1,0 +1,36 @@
+<!-- templates/espace_client/ajouter_client.html -->
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 600px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px;">
+    <h2>{{ titre_page }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom: 15px;">
+            <label>Prénom</label><br>
+            <input type="text" name="first_name" required>
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label>Nom</label><br>
+            <input type="text" name="last_name" required>
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label>Email</label><br>
+            <input type="email" name="email" required>
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label>CIN</label><br>
+            <input type="text" name="cin" maxlength="8" required>
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label>Téléphone</label><br>
+            <input type="text" name="telephone" required>
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label>Adresse</label><br>
+            <textarea name="adresse" rows="3" required></textarea>
+        </div>
+        <button type="submit">Enregistrer</button>
+        <a href="{% url 'espace_client:liste_clients' %}">Annuler</a>
+    </form>
+</div>
+{% endblock %}

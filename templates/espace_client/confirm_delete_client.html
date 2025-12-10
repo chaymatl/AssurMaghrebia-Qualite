@@ -1,0 +1,13 @@
+<!-- templates/espace_client/confirm_delete_client.html -->
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 500px; margin: 30px auto; text-align: center; padding: 20px; background: white; border-radius: 8px;">
+    <h3>⚠️ Supprimer le client {{ client.user.first_name }} {{ client.user.last_name }} ?</h3>
+    <p>Cette action supprimera aussi son compte utilisateur.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background: #dc3545; color: white;">Oui, supprimer</button>
+        <a href="{% url 'espace_client:liste_clients' %}">Annuler</a>
+    </form>
+</div>
+{% endblock %}

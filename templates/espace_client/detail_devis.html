@@ -1,0 +1,305 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ titre_page }} - AssurMaghrebia{% endblock %}
+
+{% block extra_css %}
+<style>
+    .container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .detail-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    .detail-header {
+        background: linear-gradient(135deg, #1a5490 0%, #0d3a6b 100%);
+        color: white;
+        padding: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .detail-title h1 {
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+    }
+
+    .detail-subtitle {
+        opacity: 0.8;
+        font-size: 0.95rem;
+    }
+
+    .detail-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .btn-light {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+    .btn-light:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-success {
+        background: #28a745;
+        color: white;
+    }
+
+    .btn-success:hover {
+        background: #218838;
+    }
+
+    .detail-body {
+        padding: 40px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+
+    .info-section h3 {
+        color: #1a5490;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        border-bottom: 1px dashed #eee;
+        padding-bottom: 8px;
+    }
+
+    .info-label {
+        color: #666;
+        font-weight: 500;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .price-box {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: right;
+        margin-top: 20px;
+    }
+
+    .price-total {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a5490;
+    }
+
+    .price-label {
+        color: #666;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        background: white;
+        color: #333;
+    }
+
+    .garanties-box {
+        background: #e3f2fd;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+    }
+
+    .garanties-box h4 {
+        color: #1565c0;
+        margin-bottom: 10px;
+    }
+
+    .alert-box {
+        padding: 15px;
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        color: #856404;
+        margin-bottom: 20px;
+        border-radius: 4px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'espace_client:liste_devis' %}" style="color: #666; text-decoration: none;">&larr; Retour à la
+            liste</a>
+    </div>
+
+    <div class="detail-card">
+        <div class="detail-header">
+            <div class="detail-title">
+                <h1>Devis {{ devis.numero_devis }}</h1>
+                <div class="detail-subtitle">
+                    {{ devis.get_type_assurance_display }} • Créé le {{ devis.date_creation|date:"d/m/Y" }}
+                </div>
+            </div>
+            <div class="detail-actions">
+                <span class="status-badge">
+                    {{ devis.get_statut_display }}
+                </span>
+                {% if devis.fichier_pdf %}
+                <a href="{% url 'espace_client:telecharger_devis_pdf' devis.pk %}" class="btn btn-light">
+                    ⬇️ Télécharger PDF
+                </a>
+                {% endif %}
+
+                {% if devis.statut == 'envoye' %}
+                <a href="{% url 'espace_client:accepter_devis' devis.pk %}" class="btn btn-success">
+                    ✅ Accepter le devis
+                </a>
+                {% endif %}
+
+                {% if user.is_superuser and devis.statut == 'accepte' and not devis.police_creee %}
+                <a href="{% url 'espace_client:convertir_devis_en_police' devis.pk %}" class="btn btn-success">
+                    🔄 Convertir en Police
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="detail-body">
+            {% if not devis.est_valide and devis.statut == 'envoye' %}
+            <div class="alert-box">
+                ⚠️ Ce devis a expiré le {{ devis.date_validite|date:"d/m/Y" }}. Veuillez contacter l'agence pour une
+                mise à jour.
+            </div>
+            {% endif %}
+
+            {% if devis.police_creee %}
+            <div class="alert-box" style="background: #d1e7dd; border-color: #0f5132; color: #0f5132;">
+                ✅ Ce devis a été converti en police d'assurance : <strong>{{ devis.police_creee.numero_police
+                    }}</strong>
+            </div>
+            {% endif %}
+
+            <div class="info-grid">
+                <div class="info-section">
+                    <h3>Informations Client</h3>
+                    <div class="info-row">
+                        <span class="info-label">Nom complet</span>
+                        <span class="info-value">{{ devis.client.user.get_full_name }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">CIN</span>
+                        <span class="info-value">{{ devis.client.cin }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Email</span>
+                        <span class="info-value">{{ devis.client.user.email }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Téléphone</span>
+                        <span class="info-value">{{ devis.client.telephone }}</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>Détails Assurance</h3>
+                    <div class="info-row">
+                        <span class="info-label">Type</span>
+                        <span class="info-value">{{ devis.get_type_assurance_display }}</span>
+                    </div>
+
+                    {% if devis.type_assurance == 'auto' %}
+                    <div class="info-row">
+                        <span class="info-label">Véhicule</span>
+                        <span class="info-value">{{ devis.marque_vehicule }} {{ devis.modele_vehicule }} ({{
+                            devis.annee_vehicule }})</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Puissance</span>
+                        <span class="info-value">{{ devis.puissance_fiscale }} CV</span>
+                    </div>
+                    {% elif devis.type_assurance == 'habitation' %}
+                    <div class="info-row">
+                        <span class="info-label">Surface</span>
+                        <span class="info-value">{{ devis.surface_habitation }} m²</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Valeur mobilier</span>
+                        <span class="info-value">{{ devis.valeur_mobilier }} TND</span>
+                    </div>
+                    {% endif %}
+
+                    <div class="info-row">
+                        <span class="info-label">Validité devis</span>
+                        <span class="info-value">{{ devis.date_validite|date:"d/m/Y" }}</span>
+                    </div>
+                </div>
+            </div>
+
+            {% if devis.garanties %}
+            <div class="garanties-box">
+                <h4>Garanties incluses</h4>
+                <p>{{ devis.garanties|linebreaks }}</p>
+            </div>
+            {% endif %}
+
+            <div class="price-box">
+                <div class="price-label">Prime Annuelle Totale</div>
+                <div class="price-total">
+                    {% if devis.prime_annuelle > 0 %}
+                    {{ devis.prime_annuelle }} <span style="font-size: 1rem;">TND</span>
+                    {% else %}
+                    <span style="font-size: 1.5rem; color: #888;">En cours de calcul</span>
+                    {% endif %}
+                </div>
+                {% if devis.prime_mensuelle > 0 %}
+                <div style="color: #666; margin-top: 5px;">
+                    Soit {{ devis.prime_mensuelle }} TND / mois
+                </div>
+                {% endif %}
+            </div>
+
+            {% if devis.observations %}
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+                <h4>Observations</h4>
+                <p style="color: #666;">{{ devis.observations|linebreaks }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

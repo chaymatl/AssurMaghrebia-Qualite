@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ titre_page }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1000px; margin: 30px auto; padding: 0 15px;">
+    <h1 style="text-align: center; margin-bottom: 25px;">{{ titre_page }}</h1>
+
+    {% if erreur %}
+        <div style="background: #fff3cd; color: #856404; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+            {{ erreur }}
+        </div>
+    {% endif %}
+
+    <!-- ✅ Bouton "Ajouter une police" (admin uniquement) -->
+    {% if request.user.is_superuser %}
+        <div style="text-align: center; margin-bottom: 20px;">
+            <a href="{% url 'espace_client:ajouter_police' %}" 
+               style="background: #1e40af; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-block;">
+                ➕ Ajouter une police
+            </a>
+        </div>
+    {% endif %}
+
+    {% if polices %}
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                <thead>
+                    <tr style="background: #1e40af; color: white;">
+                        <th style="padding: 14px;">N° Police</th>
+                        <th>Type</th>
+                        <th>Date effet</th>
+                        <th>Expiration</th>
+                        <th>Prime</th>
+                        <th>Statut</th>
+                        {% if request.user.is_superuser %}
+                            <th>Actions</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for police in polices %}
+                    <tr style="border-bottom: 1px solid #e5e7eb;">
+                        <td style="padding: 12px;">{{ police.numero_police }}</td>
+                        <td>{{ police.get_type_assurance_display }}</td>
+                        <td>{{ police.date_effet|date:"d/m/Y" }}</td>
+                        <td>{{ police.date_expiration|date:"d/m/Y" }}</td>
+                        <td>{{ police.prime_mensuelle }} DT</td>
+                        <td>
+                            {% if police.est_active %}
+                                <span style="color: #10b981; font-weight: 600;">✅ Active</span>
+                            {% else %}
+                                <span style="color: #ef4444; font-weight: 600;">❌ Expirée</span>
+                            {% endif %}
+                        </td>
+                        {% if request.user.is_superuser %}
+                            <td>
+                                <a href="{% url 'espace_client:modifier_police' police.id %}" 
+                                   style="color: #1e40af; font-weight: 600; margin-right: 12px; text-decoration: none;">
+                                    Modifier
+                                </a>
+                                <a href="{% url 'espace_client:supprimer_police' police.id %}" 
+                                   onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette police ?');"
+                                   style="color: #dc3545; font-weight: 600; text-decoration: none;">
+                                    Supprimer
+                                </a>
+                            </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 40px; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <p style="color: #6b7280; font-style: italic;">
+                Aucune police d’assurance trouvée.
+            </p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

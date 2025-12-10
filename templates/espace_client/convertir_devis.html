@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Convertir en Police - AssurMaghrebia{% endblock %}
+
+{% block content %}
+<div
+    style="max-width: 600px; margin: 60px auto; text-align: center; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <div style="font-size: 4rem; margin-bottom: 20px;">🔄</div>
+    <h1 style="color: #1a5490; margin-bottom: 20px;">Convertir le devis {{ devis.numero_devis }}</h1>
+
+    <div style="text-align: left; background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+        <p><strong>Client :</strong> {{ devis.client.user.get_full_name }}</p>
+        <p><strong>Type :</strong> {{ devis.get_type_assurance_display }}</p>
+        <p><strong>Prime mensuelle :</strong> {{ devis.prime_mensuelle }} TND</p>
+        <p><strong>Date d'effet :</strong> Aujourd'hui</p>
+    </div>
+
+    <p style="color: #666; margin-bottom: 30px;">
+        Une nouvelle police sera créée automatiquement avec un numéro unique.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div style="display: flex; gap: 15px; justify-content: center;">
+            <a href="{% url 'espace_client:detail_devis' devis.pk %}"
+                style="padding: 12px 25px; background: #eee; color: #333; text-decoration: none; border-radius: 6px; font-weight: 500;">Annuler</a>
+            <button type="submit"
+                style="padding: 12px 25px; background: #1a5490; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 1rem;">Créer
+                la Police</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

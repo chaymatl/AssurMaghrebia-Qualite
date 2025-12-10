@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Confirmer la suppression{% endblock %}
+
+{% block extra_css %}
+<style>
+    .delete-card {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 36px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .delete-card h3 {
+        color: #dc3545;
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .delete-card p {
+        color: #4b5563;
+        font-size: 1.05rem;
+        margin-bottom: 28px;
+        line-height: 1.5;
+    }
+
+    .delete-actions {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 12px 28px;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+    .btn-delete {
+        background: linear-gradient(to right, #dc3545, #c82333);
+        color: white;
+        box-shadow: 0 4px 6px rgba(220, 53, 69, 0.25);
+    }
+
+    .btn-delete:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(220, 53, 69, 0.35);
+    }
+
+    .btn-cancel {
+        background: #f3f4f6;
+        color: #4b5563;
+        border: 1px solid #d1d5db;
+    }
+
+    .btn-cancel:hover {
+        background: #e5e7eb;
+        transform: translateY(-1px);
+    }
+
+    .icon-warning {
+        font-size: 1.4rem;
+    }
+
+    @media (max-width: 600px) {
+        .delete-card {
+            margin: 20px;
+            padding: 24px;
+        }
+        .delete-actions {
+            flex-direction: column;
+            align-items: center;
+        }
+        .btn {
+            width: 100%;
+            max-width: 260px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="delete-card">
+    <h3>
+        <span class="icon-warning">⚠️</span>
+        Confirmer la suppression
+    </h3>
+    <p>
+        Êtes-vous sûr(e) de vouloir supprimer la police <strong>{{ police.numero_police }}</strong> ?<br>
+        <em>Cette action est irréversible.</em>
+    </p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="delete-actions">
+            <button type="submit" class="btn btn-delete">Oui, supprimer</button>
+            <a href="{% url 'espace_client:liste_polices' %}" class="btn btn-cancel">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
